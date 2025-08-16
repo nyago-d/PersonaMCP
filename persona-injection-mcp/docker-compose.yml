@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  persona-injection-mcp:
+    build: .
+    container_name: persona-injection-mcp
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - MCP_TRANSPORT=stdio
+    volumes:
+      - ./personas:/app/personas:ro
+      - ./data:/app/data
+    stdin_open: true
+    tty: true
+    
+  # Development service
+  persona-injection-mcp-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: persona-injection-mcp-dev
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    command: npm run dev

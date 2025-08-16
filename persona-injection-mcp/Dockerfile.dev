@@ -1,0 +1,29 @@
+# Development Dockerfile
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install development dependencies
+RUN apk add --no-cache git
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev)
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Create non-root user
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S mcp -u 1001
+RUN chown -R mcp:nodejs /app
+USER mcp
+
+# Expose port for development
+EXPOSE 3000
+
+# Start in development mode
+CMD ["npm", "run", "dev"]

@@ -1,0 +1,70 @@
+{
+  "name": "persona-injection-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for injecting personas into AI conversations to enable more creative and specialized thinking patterns",
+  "main": "dist/server.js",
+  "type": "module",
+  "bin": {
+    "persona-injection-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist/**/*",
+    "personas/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:prod": "NODE_ENV=production npm run build",
+    "clean": "rimraf dist",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "tsc --noEmit",
+    "lint:fix": "tsc --noEmit && echo 'TypeScript check passed'",
+    "prepublishOnly": "npm run build && npm test",
+    "package": "npm pack",
+    "install-global": "npm run build && npm install -g .",
+    "mcp-server": "node dist/server.js",
+    "verify": "npm run lint && npm run test && npm run build",
+    "quick-start": "node scripts/quick-start.js",
+    "postinstall": "echo 'Run npm run quick-start to set up the MCP server'"
+  },
+  "keywords": [
+    "mcp",
+    "persona",
+    "ai",
+    "context",
+    "thinking-patterns",
+    "model-context-protocol",
+    "llm",
+    "cognitive-bias"
+  ],
+  "author": "Persona Injection MCP Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/persona-injection-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/persona-injection-mcp/issues"
+  },
+  "homepage": "https://github.com/your-org/persona-injection-mcp#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.0.0",
+    "rimraf": "^5.0.10",
+    "ts-jest": "^29.4.1",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "persona-injection": {
+      "command": "persona-injection-mcp",
+      "args": [],
+      "env": {
+        "NODE_ENV": "production",
+        "LOG_LEVEL": "info"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_personas",
+        "get_persona_details",
+        "suggest_personas"
+      ],
+      "description": "Persona Injection MCP Server - Inject specialized thinking patterns into AI conversations",
+      "timeout": 30000
+    }
+  }
+}

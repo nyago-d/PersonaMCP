@@ -1,0 +1,47 @@
+# Source files
+src/
+tests/
+scripts/
+
+# Configuration files
+tsconfig.json
+tsconfig.build.json
+jest.config.js
+
+# Development files
+*.test.ts
+*.spec.ts
+*.test.js
+*.spec.js
+
+# Build artifacts
+coverage/
+.nyc_output/
+
+# Development dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git files
+.git/
+.gitignore
+
+# Demo and development files
+src/demo-*.ts
+src/demo-*.js
+
+# Test files
+**/*.test.*
+**/*.spec.*
